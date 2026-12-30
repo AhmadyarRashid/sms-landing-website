@@ -105,6 +105,13 @@ export default function Navbar() {
                         {s.short}
                       </Link>
                     ))}
+                    <Link
+                      href="/services/regenx"
+                      className="group/item flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm text-gray-700 transition-colors hover:bg-brand/10 hover:text-brand-dark"
+                    >
+                      <span className="flex h-2 w-2 shrink-0 rounded-full bg-gradient-to-br from-brand to-accent-2 transition-transform group-hover/item:scale-150" />
+                      RegenX — Geospatial Research
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -188,6 +195,12 @@ export default function Navbar() {
                         {s.short}
                       </Link>
                     ))}
+                    <Link
+                      href="/services/regenx"
+                      className="block rounded-md px-3 py-2 text-sm text-gray-600 hover:text-brand"
+                    >
+                      RegenX — Geospatial Research
+                    </Link>
                   </div>
                 )}
               </div>
