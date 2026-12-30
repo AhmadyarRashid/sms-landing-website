@@ -33,21 +33,32 @@ const nextConfig = {
     // animations). Production is built ahead of time and needs no eval, so we
     // keep it strict there.
     const isDev = process.env.NODE_ENV !== "production";
+
+    // RegenX.eco is an SMS Services capability embedded (stripped of its own
+    // header/footer) at /services/regenx inside a same-origin srcdoc iframe.
+    // That iframe inherits this CSP, so its assets must be explicitly allowed:
+    // the RegenX origin (stylesheet, script, images) and Google Fonts.
+    const regenx = "https://regenx.eco";
+    const gFontsCss = "https://fonts.googleapis.com";
+    const gFontsFiles = "https://fonts.gstatic.com";
+
     const scriptSrc = isDev
-      ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
-      : "script-src 'self' 'unsafe-inline'";
+      ? `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${regenx}`
+      : `script-src 'self' 'unsafe-inline' ${regenx}`;
 
     const csp = [
       "default-src 'self'",
       scriptSrc,
-      "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://img.youtube.com https://i.ytimg.com",
-      "font-src 'self'",
+      `style-src 'self' 'unsafe-inline' ${regenx} ${gFontsCss}`,
+      `img-src 'self' data: blob: https://img.youtube.com https://i.ytimg.com ${regenx}`,
+      `font-src 'self' ${gFontsFiles}`,
       "connect-src 'self'",
       "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
       "media-src 'self'",
       "object-src 'none'",
-      "base-uri 'self'",
+      // Allow the RegenX embed's <base href> so its relative assets resolve to
+      // regenx.eco (without this, base-uri 'self' makes the browser ignore it).
+      `base-uri 'self' ${regenx}`,
       "form-action 'self'",
       "frame-ancestors 'self'",
       "upgrade-insecure-requests",

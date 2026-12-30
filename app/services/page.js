@@ -78,6 +78,44 @@ export default function ServicesPage() {
               </TiltCard>
             </Reveal>
           ))}
+
+          {/* RegenX.eco — geospatial research capability, embedded under Services */}
+          <Reveal delay={(solutions.length % 3) * 100} className="flex">
+            <TiltCard className="flex flex-1">
+              <SpotlightCard
+                as={Link}
+                href="/services/regenx"
+                className="group flex flex-1 flex-col overflow-hidden rounded-3xl border border-brand/20 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+              >
+                <div className="relative flex h-44 items-center justify-center overflow-hidden">
+                  <Image
+                    src="/images/regenx-cover.jpg"
+                    alt="RegenX.eco — satellite terrain model of a Karakoram glacier"
+                    fill
+                    sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <span className="absolute right-3 top-3 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white backdrop-blur">
+                    New
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <h2 className="text-lg font-semibold text-gray-900 group-hover:text-brand">
+                    RegenX.eco — Geospatial Research
+                  </h2>
+                  <p className="mt-2 flex-1 text-sm text-gray-600">
+                    Terrain and satellite models for coastlines, cities, farmland
+                    and glaciers — open data, reproducible method, published
+                    validation.
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand">
+                    Learn more
+                    <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+                  </span>
+                </div>
+              </SpotlightCard>
+            </TiltCard>
+          </Reveal>
         </div>
       </section>
 
